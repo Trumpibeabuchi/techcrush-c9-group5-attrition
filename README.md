@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Trumpibeabuchi/techcrush-c9-group5-attrition/blob/main/notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb)
 
-**Notebook:** [`notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb`](notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb) (view on GitHub, with saved outputs)
+**Notebook:** [`notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb`](notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb) (view on GitHub)
 
 Capstone project for the Techcrush Data Science Bootcamp, Cohort 9 — Case 2: Employee Attrition (classification).
 
