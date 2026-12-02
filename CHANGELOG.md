@@ -4,6 +4,32 @@ Changes made to the team notebook after it was copied from the team leader's Col
 (`EMPLOYEE ATTRITION PREDICTION .ipynb`, last edited 2026-11-24) into this repository.
 Newest first.
 
+## 2026-12-02: Modelling outputs saved, README and requirements updated
+
+- **Notebook outputs:** sections 5–8 had been saved without outputs, so their tables and
+  charts were not visible on GitHub. The notebook was run from start to finish
+  (no errors) and the outputs of those cells were added. No code was changed. Local-only
+  warnings were left out, and so was the output of the last cell (it only prints where
+  the model file was saved).
+- **Figures:** added `model_baseline_comparison.png`, `model_roc_pr_curves.png`,
+  `model_confusion_matrix.png` and `model_feature_importance.png`.
+- **Checked:** every number quoted in the modelling findings matches the run. One
+  ordering note: in section 8, `YearsSinceLastPromotion` (0.029) and
+  `NumCompaniesWorked` (0.028) come straight after OverTime (0.104), ahead of
+  marital status, business travel and job satisfaction.
+- `requirements.txt` now also lists scikit-learn, imbalanced-learn and joblib.
+- `attrition_model.pkl` (written by the last cell) added to `.gitignore`; Run all
+  recreates it.
+- **README:** Method, Results, Recommendations and Limitations now cover the models;
+  modelling owner added to the team table; dataset and library sources listed.
+
+## 2026-11-28: Modelling added (Ojukwu Amala)
+
+- Sections 5–9: data preparation, 8 classifiers compared with cross-validation,
+  class imbalance (class weights vs SMOTE), tuning, test-set evaluation, cut-off
+  choice, risk groups, permutation importance, conclusions and limitations.
+  Final model: Logistic Regression.
+
 ## 2026-11-27: Modelling removed from the EDA notebook
 
 - The modelling will be added by the modelling owner. This repository contains the
