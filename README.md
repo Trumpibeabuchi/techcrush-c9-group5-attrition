@@ -34,10 +34,10 @@ Which employees are likely to leave, and what is linked to leaving?
 | **Amarachukwu Nwada** (team lead) | [OJUKWUAMALASOURCE](https://github.com/OJUKWUAMALASOURCE) | **Modelling** (notebook sections 5–9) |
 | **Trump Ibeabuchi** | [Trumpibeabuchi](https://github.com/Trumpibeabuchi) | **Exploratory data analysis** (sections 3–4), **slides** |
 | **Oyeniyi Oyinloye Mary** | [Oyeniyi-Oyinloye15](https://github.com/Oyeniyi-Oyinloye15) | **Report** |
-| Yashim Jehu Gwani | | Team member |
-| Atama Paul Ogwuche | | Team member |
+| Yashim Jehu Gwani | [G-m25](https://github.com/G-m25) | Team member |
+| Atama Paul Ogwuche | [PAUL4CHRIST](https://github.com/PAUL4CHRIST) | Team member |
 | Esther Godwin Ubokudom | [esthergodwinubokudom-cell](https://github.com/esthergodwinubokudom-cell) | Team member |
-| Olabode Bashir Ayinla | | Team member |
+| Olabode Bashir Ayinla | [bashyr1](https://github.com/bashyr1) | Team member |
 | Aminu Muhammad Sani | | Team member |
 
 ## 5. Repository structure
