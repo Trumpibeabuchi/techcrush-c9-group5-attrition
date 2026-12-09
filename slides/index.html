@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Attrition · Group 5_C9</title>
+<link rel="icon" href="image/techcrush-icon.png">
+<link rel="stylesheet" href="engine/elevexa.css">
+<style>
+/* =====================================================================
+   Techcrush Cohort 9 · Capstone Case 2 · Group 5_C9
+   Background 5B (light, lilac waves), Techcrush coral = left / risk.
+   Online delivery: big type, every chart and label on a solid white panel.
+   ===================================================================== */
+
+/* ---------- 1. Theme ---------- */
+:root {
+  --tc: #F23C49;                 /* Techcrush coral (a shade deeper for white backgrounds): LEFT / RISK */
+  --tc-2: #D8346B;               /* raspberry, gradient partner */
+  --stay: #5B7FB8;               /* stayed / below average */
+  --work: #C77A00;               /* hole · workload (deep amber, readable on white) */
+  --early: #7B5CE6;              /* hole · early career */
+  --sat: #0F9488;                /* hole · satisfaction */
+  --ok: #0E9F62;
+  --blue: #5B7FB8; --purple: #7B5CE6; --magenta: #F23C49; --orange: #D8346B;
+  --brand: linear-gradient(90deg, #FF4C56, #D8346B 50%, #8E4FE0);
+  --c-a1: #5B7FB8; --c-a2: #86A6DA; --c-b1: #7B5CE6; --c-b2: #A28BFF; --c-c1: #F23C49; --c-c2: #D8346B;
+}
+.stage[data-theme="light"] {
+  --ink: #0E1533; --ink-2: #3B4566; --ink-3: #5E6888; --line: rgba(14, 21, 51, .06);
+  --surface-2: rgba(14, 21, 51, .05); --rim: rgba(14, 21, 51, .16);
+  background: #F6F4FC;
+}
+.stage[data-theme="light"] .chip { background: rgba(255,255,255,.85); border-color: rgba(14,21,51,.10); box-shadow: 0 8px 24px rgba(60,40,120,.08); }
+.stage[data-theme="light"] .badge { background: rgba(255,255,255,.8); border-color: rgba(14,21,51,.10); }
+.stage[data-theme="light"] .toggle { background: rgba(255,255,255,.75); border-color: rgba(14,21,51,.12); }
+.stage[data-theme="light"] .toggle button { color: var(--ink-2); }
+.stage[data-theme="light"] .toggle button.on { color: #fff; }
+.stage[data-theme="light"] .checklist li .box { border-color: rgba(14,21,51,.22); }
+.stage[data-theme="light"] .chrome .stepdots i { background: rgba(14,21,51,.18); }
+.stage[data-theme="light"] .chrome .stepdots i.on { background: var(--tc); }
+.stage[data-theme="light"] .chrome .counter { color: var(--ink-3); }
+.stage[data-theme="light"] .bg .blob { opacity: .18; }
+.stage { color: var(--ink); }
+.h-xxl, .h-xl, .h-l, .h-m, .h-s { letter-spacing: -.02em; line-height: 1.08; }
+h1, h2, h3 { text-wrap: balance; }
+.grad { background-image: linear-gradient(90deg, #F23C49, #D8346B, #8E4FE0, #D8346B, #F23C49); }
+/* Solid white panels over the lilac ribbons (video calls smear detail) */
+.glass { background: linear-gradient(180deg, rgba(255,255,255,.93), rgba(255,255,255,.84)); border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 30px 80px rgba(60, 40, 120, .14), inset 0 1px 0 #fff; }
+.btn { box-shadow: 0 14px 40px rgba(242, 60, 73, .30); }
+.chrome .progress { box-shadow: 0 0 20px rgba(255, 76, 86, .7); }
+.toggle .pill { box-shadow: 0 8px 26px rgba(255, 76, 86, .45); }
+/* Techcrush wordmark (128×32 source): shown at 1.5× so it stays crisp enough */
+.chrome .brandmark { background: none; box-shadow: none; padding: 0; left: 48px; bottom: 36px; height: 48px; }
+.chrome .brandmark img { height: 48px; }
+
+/* ---------- 2. Backgrounds (starter block) ---------- */
+.bg .grid { display: none; }
+.bgx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bgx .layer { position: absolute; left: -160px; top: -90px; width: 2240px; height: 1260px; background: center / cover no-repeat;
+  opacity: 0; transition: opacity 1.1s var(--ease); animation: drift 34s ease-in-out infinite alternate; }
+.bgx .layer.on { opacity: 1; }
+.bgx .scrim { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease), background 1.1s var(--ease); }
+.bgx .grid2 { position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 80px 80px;
+  mask-image: radial-gradient(70% 60% at 50% 45%, #000 0%, transparent 85%); -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 0%, transparent 85%); }
+.stage[data-scrim="light"] .scrim { opacity: 1; background: linear-gradient(90deg, rgba(255,255,255,.74) 0%, rgba(255,255,255,.30) 62%, rgba(255,255,255,.45) 100%); }
+
+/* ---------- 3. Shared helpers ---------- */
+.head { position: absolute; left: 140px; top: 90px; right: 140px; }
+.head .h-l, .head .h-m { margin-top: 16px; }
+.panel-t { font: 700 18px var(--mono); letter-spacing: .16em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 16px; }
+.cap { font-size: 24px; color: var(--ink-2); line-height: 1.45; }
+.honest { position: absolute; left: 420px; right: 420px; top: 940px; text-align: center; font-size: 20px; color: var(--ink-2); }
+.risk { color: var(--tc); } .muted { color: var(--ink-3); }
+.chip { font-size: 24px; }
+
+/* ---------- 4. Custom components ---------- */
+/* People row (slides 1 and 10): one figure in six turns coral */
+.people { display: flex; gap: 26px; justify-content: center; }
+.person { width: 74px; height: 110px; color: var(--stay); transition: color .8s var(--ease), transform .8s var(--spring), filter .8s var(--ease); }
+.person svg { width: 100%; height: 100%; display: block; }
+.person.left { color: var(--tc); transform: translateY(-10px) scale(1.08); filter: drop-shadow(0 8px 18px rgba(242,60,73,.45)); }
+
+/* Vertical rate chart with the 16.1% average line */
+.vchart { position: absolute; padding: 30px 40px 24px; }
+.vchart .plot { position: relative; display: flex; gap: 70px; align-items: flex-start; }
+.vchart .grp { display: flex; flex-direction: column; align-items: center; }
+.vchart .cols { display: flex; gap: 26px; }
+.vchart .col { display: flex; flex-direction: column; align-items: center; width: 150px; }
+.vchart .wrap { position: relative; width: 100%; height: var(--H); }
+.vchart .bar { position: absolute; left: 18px; right: 18px; bottom: 0; height: var(--b); border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--stay) 80%, #fff), var(--stay)); transition: height 1s var(--ease) .45s; }
+.vchart .bar.hi { background: linear-gradient(180deg, #FF5A63, var(--tc)); box-shadow: 0 12px 30px rgba(242,60,73,.28); }
+.vchart .grp.in .bar { height: var(--h); }
+.vchart .bar b { position: absolute; left: 50%; top: -50px; translate: -50% 0; font-size: 36px; font-weight: 800; white-space: nowrap; }
+.vchart .bar.hi b { color: var(--tc); }
+.vchart .nm { margin-top: 14px; font-size: 24px; font-weight: 700; color: var(--ink-2); text-align: center; line-height: 1.2; }
+.vchart .gl { margin-top: 10px; font: 700 18px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.baseline { position: absolute; left: -10px; right: -10px; border-top: 3px dashed rgba(14,21,51,.50); z-index: 2; pointer-events: none; }
+.baseline span { position: absolute; right: 0; top: -36px; font: 700 18px var(--mono); color: var(--ink-2); background: rgba(255,255,255,.95); padding: 4px 10px; border-radius: 8px; }
+
+/* Horizontal bars (slides 6, 7, 8) */
+.hb { display: flex; flex-direction: column; gap: 16px; }
+.hb .row { display: grid; grid-template-columns: var(--nw, 300px) 1fr 120px; align-items: center; gap: 18px; font-size: 24px; }
+.hb .row .nm { font-weight: 700; color: var(--ink-2); line-height: 1.15; }
+.hb .row .tr { position: relative; height: 40px; border-radius: 10px; background: var(--surface-2); }
+.hb .row .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 10px; background: var(--stay); transition: width .9s var(--ease) var(--dl, 0s); }
+.hb.in .row .fill { width: var(--w); }
+.hb .row.hi .fill { background: linear-gradient(90deg, #FF6B73, var(--tc)); box-shadow: 0 8px 22px rgba(242,60,73,.25); }
+.hb .row.dim .fill { background: rgba(14,21,51,.20); }
+.hb .row .v { font-size: 28px; font-weight: 800; text-align: right; }
+.hb .row.hi .v { color: var(--tc); }
+.hb .row .tag { font: 700 16px var(--mono); padding: 3px 9px; border-radius: 8px; margin-left: 10px; vertical-align: middle; background: var(--surface-2); border: 1px solid var(--rim); color: var(--ink-2); }
+.hb .vline { position: absolute; top: -8px; bottom: -8px; border-left: 3px dashed rgba(14,21,51,.50); }
+
+/* Leaking bucket (slides 2 and 9) */
+.bucket svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bucket .body { fill: rgba(14,21,51,.03); stroke: rgba(14,21,51,.50); stroke-width: 4; }
+.bucket .rim { fill: none; stroke: rgba(14,21,51,.60); stroke-width: 5; }
+.bucket .surf { fill: #CFE0F7; opacity: .8; }
+.bucket .hole { fill: #1B2244; stroke: var(--hc, rgba(14,21,51,.7)); stroke-width: 4; }
+.bucket .jet { fill: none; stroke: #5B7FB8; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 12 9; animation: flow .6s linear infinite; transition: opacity .5s var(--ease); }
+.bucket .drop { fill: #5B7FB8; animation: fall 1.2s ease-in infinite; transition: opacity .5s var(--ease); }
+.bucket .num { font: 800 22px var(--font); fill: #fff; }
+.bucket .numbg { fill: var(--hc); }
+.bucket .plug { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.3); transition: opacity .4s var(--ease), transform .6s var(--spring); }
+.bucket .plug rect { fill: var(--hc); stroke: #fff; stroke-width: 3; }
+.bucket .plug text { font: 800 22px var(--font); fill: #fff; }
+.bucket .h.plugged .jet, .bucket .h.plugged .drop { opacity: 0; animation-play-state: paused; }
+.bucket .h.plugged .plug { opacity: 1; transform: scale(1); }
+@keyframes flow { to { stroke-dashoffset: -21; } }
+@keyframes fall { 0% { transform: translateY(0); opacity: .95; } 100% { transform: translateY(var(--fy, 120px)); opacity: 0; } }
+
+/* ---------- 5. Per-slide layout ---------- */
+/* 1 · title */
+#title .kicker { margin-bottom: 34px; }
+#title .people { margin-bottom: 40px; }
+#title .lead { margin-top: 24px; color: var(--ink-2); }
+#title .team { margin-top: 34px; padding: 20px 40px; max-width: 1540px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 26px; }
+#title .team .top { display: flex; align-items: center; gap: 34px; }
+#title .team b { font-size: 32px; }
+#title .team .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-size: 21px; color: var(--ink); }
+#title .team .names i { font-style: normal; color: var(--ink-2); }
+#title .team .mono { font-size: 20px; color: var(--ink-2); }
+
+/* 2 · problem */
+#problem .bk { position: absolute; left: 140px; top: 290px; width: 600px; height: 620px; padding: 24px 40px; display: flex; flex-direction: column; align-items: center; }
+#problem .bk .bucket { width: 430px; height: 510px; }
+#problem .bk .cap { text-align: center; margin-top: 6px; }
+#problem .costs { position: absolute; left: 820px; top: 300px; right: 140px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#problem .costs .lbl { font-size: 24px; color: var(--ink-2); font-weight: 700; margin-right: 6px; }
+#problem .q { position: absolute; left: 820px; top: 400px; right: 140px; padding: 30px 40px; }
+#problem .q .big { font-size: 40px; font-weight: 800; line-height: 1.2; }
+#problem .q .chip { margin-top: 18px; }
+#problem .hyp { position: absolute; left: 820px; top: 692px; right: 140px; padding: 26px 36px; }
+#problem .hyp .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+#problem .hyp .chip { font-size: 23px; padding: 10px 18px; }
+#problem .hyp .chip b { color: var(--tc-2); margin-right: 6px; }
+#problem .hyp .chip.ctl { border-style: dashed; }
+
+/* 3 · data */
+#data .stats { position: absolute; left: 140px; right: 140px; top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+#data .stat { padding: 34px 40px; height: 250px; display: flex; flex-direction: column; justify-content: center; }
+#data .stat .n { font-size: 110px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+#data .stat .l { font-size: 28px; color: var(--ink-2); margin-top: 12px; font-weight: 700; }
+#data .stat.left .n { color: var(--tc); }
+#data .qc { position: absolute; left: 140px; right: 140px; top: 590px; padding: 30px 44px; }
+#data .qc .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 50px; margin: 0; }
+#data .qc .checklist li { font-size: 28px; }
+
+/* 4 · workload */
+#workload .vchart { left: 140px; top: 290px; width: 1020px; height: 620px; --H: 380px; }
+#workload .share { position: absolute; left: 1220px; top: 290px; right: 140px; height: 620px; padding: 34px 40px; display: flex; flex-direction: column; gap: 26px; }
+.sbar .t { font-size: 26px; font-weight: 700; color: var(--ink-2); margin-bottom: 10px; }
+.sbar .t b { font-size: 44px; color: var(--tc); margin-right: 8px; }
+.sbar .track { height: 46px; border-radius: 12px; background: rgba(91,127,184,.22); overflow: hidden; }
+.sbar .track i { display: block; height: 100%; width: 0; background: var(--tc); border-radius: 12px; transition: width 1s var(--ease) .4s; }
+#workload .share.in .sbar .track i { width: var(--w); }
+#workload .share .cap { margin-top: auto; }
+
+/* 5 · early */
+#early .vchart { left: 140px; top: 290px; width: 1000px; height: 620px; --H: 380px; }
+#early .tiles { position: absolute; left: 1200px; top: 290px; right: 140px; display: flex; flex-direction: column; gap: 22px; }
+#early .tile { padding: 22px 32px; border-left: 8px solid var(--early); }
+#early .tile .n { font-size: 60px; font-weight: 800; color: var(--tc); line-height: 1; }
+#early .tile .l { font-size: 26px; font-weight: 700; margin-top: 6px; }
+#early .tile .s { font-size: 21px; color: var(--ink-3); margin-top: 4px; }
+
+/* 6 · scorecard */
+#scorecard .sat { position: absolute; left: 140px; top: 290px; width: 880px; height: 620px; padding: 34px 40px; }
+#scorecard .sat .hb { --nw: 260px; margin-top: 10px; }
+#scorecard .sat .cap { margin-top: 26px; }
+#scorecard .card { position: absolute; left: 1070px; top: 290px; right: 140px; height: 620px; padding: 30px 36px; }
+#scorecard .sc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+#scorecard .sc li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; font-size: 25px; padding: 9px 14px; border-radius: 14px; background: var(--surface-2);
+  opacity: .25; transform: translateX(14px); transition: opacity .45s var(--ease), transform .55s var(--spring); }
+#scorecard .sc li.on { opacity: 1; transform: none; }
+#scorecard .sc li .h { font: 800 22px var(--mono); color: var(--ink-3); }
+#scorecard .sc li .r { font-weight: 800; font-size: 22px; padding: 6px 14px; border-radius: 999px; }
+#scorecard .sc li .r.y { background: rgba(14,159,98,.12); color: var(--ok); }
+#scorecard .sc li .r.p { background: rgba(199,122,0,.13); color: var(--work); }
+#scorecard .sc li .r.n { background: rgba(91,127,184,.14); color: var(--stay); }
+
+/* 7 · models */
+#models .trap { position: absolute; left: 140px; top: 290px; width: 860px; height: 170px; padding: 24px 36px; display: flex; align-items: center; gap: 30px; }
+#models .trap .big { position: relative; font-size: 84px; font-weight: 800; line-height: 1; color: var(--ink-2); }
+#models .trap .big::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 7px; margin-top: -3px; border-radius: 4px; background: var(--tc); transform: rotate(-8deg); }
+#models .trap .t { font-size: 25px; line-height: 1.35; }
+#models .trap .t b { color: var(--tc); }
+#models .cmp { position: absolute; left: 140px; top: 485px; width: 860px; height: 425px; padding: 24px 36px; }
+#models .cmp .hb { --nw: 250px; gap: 9px; }
+#models .cmp .hb .row { font-size: 22px; }
+#models .cmp .hb .row .tr { height: 28px; }
+#models .cmp .hb .row .v { font-size: 24px; }
+#models .det { position: absolute; left: 1050px; top: 290px; right: 140px; height: 620px; padding: 28px 36px; display: flex; flex-direction: column; gap: 18px; }
+#models .det .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#models .det .toggle button { font-size: 22px; }
+#models .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#models .nums div { background: var(--surface-2); border-radius: 16px; padding: 14px 16px; }
+#models .nums b { display: block; font-size: 50px; font-weight: 800; line-height: 1.05; }
+#models .nums span { font-size: 20px; color: var(--ink-2); line-height: 1.25; display: block; }
+#models .nums .c b { color: var(--tc); }
+#models .dots { display: grid; grid-template-columns: repeat(16, 30px); gap: 9px; }
+#models .dots i { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--tc); background: transparent; transition: background .5s var(--ease), transform .5s var(--spring); }
+#models .dots i.c { background: var(--tc); transform: scale(1.05); }
+#models .legend { display: flex; gap: 26px; font-size: 20px; color: var(--ink-2); align-items: center; }
+#models .legend i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--tc); vertical-align: -3px; margin-right: 8px; }
+#models .legend i.c { background: var(--tc); }
+#models .det .foot { margin-top: auto; font-size: 21px; color: var(--ink-2); line-height: 1.4; }
+#models .det .foot b { color: var(--ink); }
+
+/* 8 · factors */
+#factors .imp { position: absolute; left: 140px; top: 290px; width: 1080px; height: 620px; padding: 34px 40px; }
+#factors .imp .hb { --nw: 400px; gap: 20px; margin-top: 8px; }
+#factors .imp .hb .row.new .fill { transition: width .9s var(--ease) var(--dl, 0s), background .6s var(--ease); }
+#factors.s1 .imp .hb .row.new .fill { background: #2B3352; box-shadow: 0 8px 20px rgba(14,21,51,.25); }
+#factors .imp .cap { margin-top: 24px; }
+#factors .leads { position: absolute; left: 1270px; top: 290px; right: 140px; display: flex; flex-direction: column; gap: 22px; }
+#factors .lead-c { padding: 26px 30px; border-left: 8px solid #2B3352; }
+#factors .lead-c .e { font-size: 44px; }
+#factors .lead-c b { display: block; font-size: 30px; margin-top: 6px; }
+#factors .lead-c span { font-size: 22px; color: var(--ink-2); }
+
+/* 9 · recommendations */
+#recs .bk { position: absolute; left: 140px; top: 290px; width: 560px; height: 620px; padding: 24px 30px; display: flex; flex-direction: column; align-items: center; }
+#recs .bk .bucket { width: 420px; height: 500px; }
+#recs .bk .cap { text-align: center; margin-top: 8px; }
+#recs .acts { position: absolute; left: 760px; top: 290px; right: 140px; display: flex; flex-direction: column; gap: 16px; }
+#recs .act { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center; padding: 18px 28px; border-left: 8px solid var(--hc); }
+#recs .act .k { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 800; background: var(--hc); color: #fff; }
+#recs .act b { font-size: 30px; display: block; }
+#recs .act span { font-size: 23px; color: var(--ink-2); line-height: 1.35; }
+#recs .guards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+#recs .guard { padding: 16px 24px; font-size: 22px; line-height: 1.35; color: var(--ink-2); border: 1px dashed var(--rim); border-radius: 18px; background: rgba(255,255,255,.88); }
+#recs .guard b { color: var(--ink); display: block; font-size: 24px; margin-bottom: 2px; }
+
+/* 10 · close */
+#close .kicker { margin-bottom: 30px; }
+#close .people { margin-bottom: 36px; }
+#close .take { margin-top: 26px; font-size: 34px; line-height: 1.4; color: var(--ink-2); max-width: 1400px; text-align: center; }
+#close .take b { color: var(--ink); }
+#close .row2 { margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+#close .row2 .chip { font-size: 24px; }
+#close .links { margin-top: 22px; display: flex; gap: 30px; justify-content: center; font-size: 22px; color: var(--ink-2); }
+#close .links .mono { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="stage" data-logo="image/techcrush-logo.png" data-bg="5b">
+
+  <!-- ================= 1. TITLE ================= -->
+  <section class="slide center" id="title" data-title="1 in 6 left: can we see who's next?" data-steps="1">
+    <div class="kicker" data-step="0">Techcrush Data Science Bootcamp · Cohort 9 · Capstone Case 2</div>
+    <div class="people" id="peopleTitle" data-step="0" data-anim="fade" style="--d:.15s"></div>
+    <h1 class="h-xl" data-step="0" data-anim="zoom" style="--d:.25s">1 in 6 employees left. <span class="grad">Can we see who's next?</span></h1>
+    <div class="lead" data-step="0" style="--d:.45s">Predicting employee attrition with HR data</div>
+    <div class="team glass" data-step="1">
+      <div class="top"><b>Group 5_C9</b><span class="mono">github.com/Trumpibeabuchi/techcrush-c9-group5-attrition</span></div>
+      <div class="names">
+        <span>Amarachukwu Nwada <i>(team lead, modelling)</i></span>
+        <span>Trump Ibeabuchi <i>(EDA, slides)</i></span>
+        <span>Oyeniyi Oyinloye Mary <i>(report)</i></span>
+        <span>Yashim Jehu Gwani</span><span>Atama Paul Ogwuche</span><span>Esther Godwin Ubokudom</span>
+        <span>Olabode Bashir Ayinla</span><span>Aminu Muhammad Sani</span>
+      </div>
+    </div>
+    <div class="notes"><ul>
+      <li data-for="0">In this company, one employee in every six has left. Our question was simple: can we tell who's likely to be next, and why?</li>
+      <li data-for="1">We're Group 5_C9. Amarachukwu led the team and built the models, Trump did the exploratory analysis and these slides, and Mary wrote the report. Everything we show is in our GitHub repo; the link's on screen and again at the end.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 2. PROBLEM ================= -->
+  <section class="slide" id="problem" data-title="The problem" data-steps="2" data-accent="c">
+    <div class="head"><div class="kicker" data-step="0">The problem</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">Every leaver costs. <span class="grad">HR needs to know where to look.</span></h2></div>
+    <div class="bk glass" data-step="0" data-anim="left" style="--d:.2s">
+      <div class="bucket" id="bucketProblem"></div>
+      <div class="cap">We know it leaks. <b>Where are the holes?</b></div>
+    </div>
+    <div class="costs" data-step="0" style="--d:.35s">
+      <span class="lbl">Each leak costs:</span>
+      <span class="chip">🧾 Hiring</span><span class="chip">🎓 Training</span><span class="chip">🧠 Lost know-how</span>
+    </div>
+    <div class="q glass" data-step="1" data-anim="right">
+      <div class="panel-t">Our question</div>
+      <div class="big">Which employees are most likely to leave, and <span class="risk">what is linked to leaving?</span></div>
+      <span class="chip">👔 For: HR managers</span>
+    </div>
+    <div class="hyp glass" data-step="2" data-anim="right">
+      <div class="panel-t">Seven hypotheses, written before the analysis</div>
+      <div class="chips">
+        <span class="chip"><b>H1</b>Overtime</span><span class="chip"><b>H2</b>Pay</span><span class="chip"><b>H3</b>Tenure &amp; age</span>
+        <span class="chip"><b>H4</b>Satisfaction</span><span class="chip"><b>H5</b>Travel</span><span class="chip"><b>H6</b>Job role</span>
+        <span class="chip ctl"><b>H7</b>Gender &amp; education (control)</span>
+      </div>
+    </div>
+    <div class="notes"><ul>
+      <li data-for="0">Think of the workforce as a bucket. Every resignation is a leak, and each one costs: hiring a replacement, training them, and the experience that walks out of the door.</li>
+      <li data-for="1">HR can't sit down with every employee, so they need to know where the bucket leaks. That's our question, and HR managers are who it's for.</li>
+      <li data-for="2">Before we looked at the data, we wrote down seven hypotheses. H7 is a control: we expected gender and education to make no difference. These seven are the spine of the rest of the talk.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 3. DATA ================= -->
+  <section class="slide" id="data" data-title="The data" data-steps="1">
+    <div class="head"><div class="kicker" data-step="0">The data · IBM HR Analytics (Kaggle)</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">1,470 employees. <span class="grad">Clean, but fictional.</span></h2></div>
+    <div class="stats">
+      <div class="stat glass" data-step="0" data-anim="pop" style="--d:.2s"><div class="n">1,470</div><div class="l">employees</div></div>
+      <div class="stat glass" data-step="0" data-anim="pop" style="--d:.32s"><div class="n">35</div><div class="l">columns: age, role, pay, overtime, surveys…</div></div>
+      <div class="stat glass left" data-step="0" data-anim="pop" style="--d:.44s"><div class="n">16.1%</div><div class="l">left (237 people): our baseline</div></div>
+    </div>
+    <div class="qc glass" data-step="1">
+      <div class="panel-t">Quality checks</div>
+      <ul class="checklist" id="dataChecks">
+        <li><span class="box"><svg class="ic"><use href="#i-check"/></svg></span>No missing values</li>
+        <li><span class="box"><svg class="ic"><use href="#i-check"/></svg></span>No duplicates (checked without the ID)</li>
+        <li><span class="box"><svg class="ic"><use href="#i-check"/></svg></span>Ages, years and 1–4 scores all in range</li>
+        <li><span class="box"><svg class="ic"><use href="#i-check"/></svg></span>4 useless columns dropped → 31 left</li>
+      </ul>
+    </div>
+    <div class="honest" data-step="0" style="--d:.6s">Fictional IBM data · 16.1% is a snapshot, not a yearly rate · no currency given, so pay is compared in %</div>
+    <div class="notes"><ul>
+      <li data-for="0">We used IBM's HR Analytics dataset from Kaggle: 1,470 employees and 35 columns, covering age, role, pay, overtime, survey scores and whether they left. 237 left: 16.1%. That's our baseline for everything that follows. One honest caveat, at the bottom: the data is fictional, made by IBM for teaching, and 16% is a snapshot, not a yearly turnover rate.</li>
+      <li data-for="1">The data was already clean. One catch: a duplicate check with the employee ID included can never find anything, because every ID is unique, so we checked without it. We dropped three columns that were the same for everyone, plus the ID. Of four pay-like columns, only MonthlyIncome behaves like pay, so that's the one we used.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 4. WORKLOAD ================= -->
+  <section class="slide" id="workload" data-title="Finding 1: workload" data-steps="2" data-accent="c">
+    <div class="head"><div class="kicker" data-step="0">What we found 1 · Workload (H1, H5)</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">Overtime <span class="grad">triples the chance of leaving.</span></h2></div>
+    <div class="vchart glass" id="chartWork" data-step="0" data-anim="fade" style="--d:.2s"></div>
+    <div class="share glass" data-step="1" data-anim="right">
+      <div class="panel-t">Who does overtime?</div>
+      <div class="sbar"><div class="t"><b>28%</b>of all staff</div><div class="track"><i style="--w:28.3%"></i></div></div>
+      <div class="sbar"><div class="t"><b>54%</b>of the leavers</div><div class="track"><i style="--w:53.6%"></i></div></div>
+      <div class="cap">A quarter of the company, <b>over half of the leavers</b>: the single biggest hole.</div>
+    </div>
+    <div class="honest" data-step="0" style="--d:.6s">Dashed line = company average, 16.1% · chi-square tests, p &lt; 0.001</div>
+    <div class="notes"><ul>
+      <li data-for="0">Throughout, the dashed line is the 16.1% average. People who work overtime left at 30.5%; those who don't, at 10.4%. That's about three times as often, and a chi-square test says it's far too big to be chance: p is below 0.001.</li>
+      <li data-for="1">Put another way: overtime workers are just over a quarter of the company, but more than half of the leavers. That's the biggest hole in the bucket.</li>
+      <li data-for="2">Business travel shows the same pattern: frequent travellers left at 24.9%, three times the 8% of people who never travel. So H1 and H5 are both supported. Remember these are associations: overtime goes with leaving, but we can't prove it causes it.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 5. EARLY CAREER ================= -->
+  <section class="slide" id="early" data-title="Finding 2: early career" data-steps="1" data-accent="b">
+    <div class="head"><div class="kicker" data-step="0">What we found 2 · Early career (H2, H3, H6)</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">The first two years are <span class="grad">the danger zone.</span></h2></div>
+    <div class="vchart glass" id="chartEarly" data-step="0" data-anim="fade" style="--d:.2s"></div>
+    <div class="tiles">
+      <div class="tile glass" data-step="1" data-anim="right"><div class="n">35.8%</div><div class="l">Aged 18–25</div><div class="s">over 2× the average</div></div>
+      <div class="tile glass" data-step="1" data-anim="right" style="--d:.12s"><div class="n">26.3%</div><div class="l">Lowest job level (1)</div><div class="s">the most leavers of any level</div></div>
+      <div class="tile glass" data-step="1" data-anim="right" style="--d:.24s"><div class="n">39.8%</div><div class="l">Sales Representatives</div><div class="s">vs 2.5% for Research Directors</div></div>
+    </div>
+    <div class="honest" data-step="0" style="--d:.6s">Dashed line = company average, 16.1%</div>
+    <div class="notes"><ul>
+      <li data-for="0">Time at the company tells a clear story: almost 30% of people in their first two years left, falling steadily to 8% after eleven years.</li>
+      <li data-for="1">The same group shows up from every angle: the youngest staff, the lowest job level, and Sales Representatives, where four in ten left. Most Sales Reps are at level 1 (76 of 83), so this is largely one group seen three ways. And pay? Leavers earn 38% less overall, but that's mostly because they're junior. At the same level, leavers earn about 10% less, so pay matters mainly at entry level: H2 is only partly supported.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 6. SATISFACTION + SCORECARD ================= -->
+  <section class="slide" id="scorecard" data-title="Finding 3: satisfaction and the scorecard" data-steps="1" data-accent="a">
+    <div class="head"><div class="kicker" data-step="0">What we found 3 · Satisfaction (H4) and the scorecard</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">A score of 1 <span class="grad">is a warning sign.</span></h2></div>
+    <div class="sat glass" data-step="0" data-anim="left" style="--d:.2s">
+      <div class="panel-t">% who left, among staff who scored 1 (out of 4)</div>
+      <div id="satBars"></div>
+      <div class="cap">Scores 2–4 sit close to the average (about 11–18%). Relationship satisfaction was not significant.</div>
+    </div>
+    <div class="card glass" data-step="1" data-anim="right">
+      <div class="panel-t">Hypothesis scorecard</div>
+      <ul class="sc" id="scList">
+        <li><span class="h">H1</span>Overtime<span class="r y">✓ Supported</span></li>
+        <li><span class="h">H2</span>Pay<span class="r p">◐ Partly</span></li>
+        <li><span class="h">H3</span>Tenure &amp; age<span class="r y">✓ Supported</span></li>
+        <li><span class="h">H4</span>Satisfaction<span class="r y">✓ Supported</span></li>
+        <li><span class="h">H5</span>Business travel<span class="r y">✓ Supported</span></li>
+        <li><span class="h">H6</span>Job role<span class="r y">✓ Supported</span></li>
+        <li><span class="h">H7</span>Gender &amp; education<span class="r n">= No difference</span></li>
+      </ul>
+    </div>
+    <div class="honest" data-step="1" style="--d:.9s">14 tests · every result we rely on has p &lt; 0.001 (department: 0.0045)</div>
+    <div class="notes"><ul>
+      <li data-for="0">Staff rate four things from 1 to 4. The effect sits almost entirely at the bottom: anyone who scores 1 on work-life balance, environment or job satisfaction leaves at 23 to 31%. Scores 2 to 4 sit close to the average. Relationship satisfaction didn't pass the test.</li>
+      <li data-for="1">Here's the scorecard: five hypotheses supported, pay partly, and our control behaved, because gender and education make no difference. We ran 14 tests, so one could fluke at the 5% level; that's why we only lean on results far below that. Next question: can we turn these patterns into a prediction?</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 7. MODELS ================= -->
+  <section class="slide" id="models" data-title="Models compared, and the result" data-steps="2">
+    <div class="head"><div class="kicker" data-step="0">Modelling · 8 classifiers compared</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">The simplest model <span class="grad">caught 2 in 3 leavers.</span></h2></div>
+    <div class="trap glass" data-step="0" data-anim="left" style="--d:.2s">
+      <div class="big">84%</div>
+      <div class="t">accuracy from predicting <b>"everyone stays"</b>, yet it catches <b>0 leavers</b>.<br>So we judged models on ranking (ROC-AUC) and leavers caught.</div>
+    </div>
+    <div class="cmp glass" data-step="1" data-anim="left">
+      <div class="panel-t">ROC-AUC, cross-validated (0.5 = guessing · 1 = perfect)</div>
+      <div id="modelBars"></div>
+    </div>
+    <div class="det glass" data-step="2" data-anim="right">
+      <div class="top"><div class="panel-t" style="margin:0">294 unseen employees</div>
+        <div class="toggle" id="cutTg"><span class="pill"></span><button class="on" data-v="58">Cut-off 0.58</button><button data-v="50">0.50</button></div></div>
+      <div class="nums">
+        <div><b id="nFlag">65</b><span>flagged as at risk</span></div>
+        <div class="c"><b id="nCaught">30<small style="font-size:28px"> / 47</small></b><span>leavers caught</span></div>
+        <div><b id="nPrec">46%</b><span>of flagged really left</span></div>
+      </div>
+      <div class="dots" id="leaverDots"></div>
+      <div class="legend"><span><i class="c"></i>caught</span><span><i></i>missed</span><span>· one dot = one leaver</span></div>
+      <div class="foot">Like a smoke detector: the cut-off is its <b>sensitivity</b>. Test ROC-AUC <b>0.82</b> · top-risk fifth: <b>47.5%</b> left, lowest fifth: <b>3.4%</b>.</div>
+    </div>
+    <div class="notes"><ul>
+      <li data-for="0">First, a trap. Only 16% leave, so a "model" that says everyone stays is 84% accurate and completely useless. So we judged models on how well they rank leavers above stayers, the ROC-AUC, and on how many leavers they catch.</li>
+      <li data-for="1">We trained on 80% of employees, kept 20% locked away, and compared eight classifiers with repeated cross-validation. The simplest, Logistic Regression, came top at 0.83. We gave leavers extra weight in training, which lifted the share it catches from 43% to 75%. It's also the easiest model to explain to HR.</li>
+      <li data-for="2">On 294 employees it had never seen, ROC-AUC was 0.82. Think of a smoke detector: the cut-off is its sensitivity. At 0.58, chosen on training data to favour catching leavers, it flags 65 people and catches 30 of the 47 who left; 46% of flagged people really left, three times better than picking at random. [Click 0.50] Lower the cut-off and it catches 33, but flags 84. A false alarm costs a conversation; a miss costs a resignation.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 8. FACTORS ================= -->
+  <section class="slide" id="factors" data-title="What drives the model" data-steps="1" data-accent="c">
+    <div class="head"><div class="kicker" data-step="0">What drives the model · permutation importance</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">The model agrees: <span class="grad">overtime matters most.</span></h2></div>
+    <div class="imp glass" data-step="0" data-anim="left" style="--d:.2s">
+      <div class="panel-t">How much worse the model gets when a column is shuffled</div>
+      <div id="impBars"></div>
+      <div class="cap">Age, tenure, job level and pay overlap, so the model splits the credit between them.</div>
+    </div>
+    <div class="leads">
+      <div class="lead-c glass" data-step="1" data-anim="right"><span class="e">⏳</span><b>Promotion gaps</b><span>Years since last promotion ranks 2nd</span></div>
+      <div class="lead-c glass" data-step="1" data-anim="right" style="--d:.15s"><span class="e">🔁</span><b>Job-hopping history</b><span>Companies worked for before ranks 3rd</span></div>
+      <div class="cap" data-step="1" style="--d:.3s">Not in our hypotheses: <b>leads for future work.</b></div>
+    </div>
+    <div class="notes"><ul>
+      <li data-for="0">To see what the model relies on, we shuffle one column at a time and watch how much worse it gets. Overtime is far ahead, more than three times the next column. The model found on its own what our analysis found first. Travel and job satisfaction also appear: H5 and H4 again.</li>
+      <li data-for="1">Two things we hadn't hypothesised come second and third: time since the last promotion, and how many companies someone worked for before. Those are leads for future work. Age, tenure and pay look smaller here only because they overlap, so the model shares the credit between them.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 9. RECOMMENDATIONS ================= -->
+  <section class="slide" id="recs" data-title="Recommendations for HR" data-steps="4">
+    <div class="head"><div class="kicker" data-step="0">Recommendations for HR</div>
+      <h2 class="h-m" data-step="0" style="--d:.1s">Plug the three <span class="grad">biggest leaks.</span></h2></div>
+    <div class="bk glass" data-step="0" data-anim="left" style="--d:.2s">
+      <div class="bucket" id="bucketRecs"></div>
+      <div class="cap" id="recsCap">Three holes, three actions</div>
+    </div>
+    <div class="acts">
+      <div class="act glass" data-step="1" data-anim="right" style="--hc:var(--early)"><span class="k">1</span><div><b>The first two years</b><span>Onboarding, mentoring and early career talks. Start with Sales Reps and Lab Technicians.</span></div></div>
+      <div class="act glass" data-step="2" data-anim="right" style="--hc:var(--work)"><span class="k">2</span><div><b>Workload</b><span>Track who is on regular overtime. Spread business travel more evenly.</span></div></div>
+      <div class="act glass" data-step="3" data-anim="right" style="--hc:var(--sat)"><span class="k">3</span><div><b>Low survey scores</b><span>Follow up within days on any score of 1, not at the annual review.</span></div></div>
+      <div class="guards" data-step="4">
+        <div class="guard"><b>💰 Pay: target, don't spread</b>Review entry-level pay and promotion, not pay across the board.</div>
+        <div class="guard"><b>🤝 Scores start conversations</b>Never decisions about individuals: 35 of 65 flagged stayed.</div>
+      </div>
+    </div>
+    <div class="notes"><ul>
+      <li data-for="0">Back to the bucket. Three holes, three actions, written for an HR manager rather than a programmer.</li>
+      <li data-for="1">First, the first two years: onboarding, mentoring and an early career conversation, starting where it leaks most, with Sales Representatives and Laboratory Technicians.</li>
+      <li data-for="2">Second, workload. Know who's on regular overtime, and spread travel more evenly. It's the strongest signal in both the analysis and the model.</li>
+      <li data-for="3">Third, act on the surveys you already run. A score of 1 is a warning light: follow up within days, not at the annual review.</li>
+      <li data-for="4">And two guardrails. Pay matters at entry level and around promotion, so look there before any company-wide rise. And the risk score is for deciding whom to talk to first: 35 of the 65 people it flagged actually stayed, so it must never drive decisions about an individual.</li>
+    </ul></div>
+  </section>
+
+  <!-- ================= 10. CONCLUSION ================= -->
+  <section class="slide center" id="close" data-title="Conclusion" data-steps="1">
+    <div class="kicker" data-step="0">Conclusion</div>
+    <div class="people" id="peopleClose" data-step="0" data-anim="fade" style="--d:.1s"></div>
+    <h1 class="h-xl" data-step="0" data-anim="zoom" style="--d:.2s">Leaving is predictable enough <span class="grad">to act on.</span></h1>
+    <div class="take" data-step="0" style="--d:.45s">It clusters around <b>overtime</b>, <b>the first two years</b> and <b>low satisfaction</b>, and a simple model shows HR <b>who to talk to first</b>.</div>
+    <div data-step="1">
+      <div class="row2"><span class="chip">🧪 Fictional data</span><span class="chip">🔗 Associations, not causes</span><span class="chip">🎯 Only 47 leavers in the test set</span></div>
+      <div class="links"><span>Code: <span class="mono">github.com/Trumpibeabuchi/techcrush-c9-group5-attrition</span></span></div>
+    </div>
+    <div class="notes"><ul>
+      <li data-for="0">So: leaving isn't random. It clusters in three places, and a simple, explainable model can point HR at the right people, catching about two in three leavers.</li>
+      <li data-for="1">Three honest limits: the data is fictional, we've shown associations rather than causes, and with only 47 leavers in the test set the scores are approximate. Everything, from the data checks to the model, is in the repo. Thank you; we're happy to take questions.</li>
+    </ul></div>
+  </section>
+
+</main>
+
+<script src="engine/elevexa.js"></script>
+<script>
+/* =====================================================================
+   Deck script: runs before the engine starts. Data in one place,
+   one IIFE per interactive slide. All figures: notebook re-run 2026-12-02.
+   ===================================================================== */
+
+/* ---------- Backgrounds + theme + logo ---------- */
+const BACKGROUNDS = { '5b': { theme: 'light', file: 'bg-5b.jpg', scrim: 'light' } };
+const LOGOS = { light: 'image/techcrush-logo.png', dark: 'image/techcrush-logo.png', alt: 'Techcrush' };
+(() => {
+  const stage = document.querySelector('.stage'), deckBg = (stage.dataset.bg || '5b').toLowerCase();
+  const slides = [...stage.querySelectorAll(':scope > .slide')];
+  const keyOf = s => (s.dataset.bg || deckBg).toLowerCase();
+  const used = [...new Set([deckBg, ...slides.map(keyOf)])].filter(k => BACKGROUNDS[k] && BACKGROUNDS[k].file);
+  stage.insertAdjacentHTML('afterbegin', `<div class="bgx">${used.map(k =>
+    `<div class="layer" data-k="${k}" style="background-image:url(image/${BACKGROUNDS[k].file})"></div>`).join('')}<div class="scrim"></div><div class="grid2"></div></div>`);
+  const layers = [...stage.querySelectorAll('.bgx .layer')];
+  const apply = key => {
+    const b = BACKGROUNDS[key] || BACKGROUNDS[deckBg];
+    stage.dataset.theme = b.theme; stage.dataset.scrim = b.scrim || ''; stage.dataset.bgk = key;
+    layers.forEach(l => l.classList.toggle('on', l.dataset.k === key));
+    const img = stage.querySelector('.chrome .brandmark img');
+    if (img) { img.src = LOGOS[b.theme]; img.alt = LOGOS.alt; }
+  };
+  slides.forEach(s => Deck.on(s.id, { enter: () => apply(keyOf(s)) }));
+  apply(deckBg);
+})();
+
+/* ---------- Data (single source) ---------- */
+const BASE = 16.1;
+const DATA = {
+  workload: { max: 40, groups: [
+    { label: 'Overtime', step: 0, bars: [['Works overtime', 30.5], ['No overtime', 10.4]] },
+    { label: 'Business travel', step: 2, bars: [['Travels often', 24.9], ['Never travels', 8.0]] } ] },
+  tenure: { max: 40, groups: [
+    { label: 'Years at the company', step: 0, bars: [['0–2 yrs', 29.8], ['3–5 yrs', 13.8], ['6–10 yrs', 12.3], ['11+ yrs', 8.1]] } ] },
+  sat: [ ['Work-life balance', 31.2], ['Environment', 25.4], ['Job satisfaction', 22.8], ['Relationships', 20.7, 'dim'] ],
+  models: [ ['Logistic Regression', .829], ['AdaBoost', .821], ['Gradient Boosting', .811], ['SVM', .809],
+            ['Random Forest', .801], ['Naive Bayes', .752], ['KNN', .741], ['Decision Tree', .656] ],
+  imp: [ ['Overtime', .104, 'H1'], ['Years since last promotion', .029, 'new'], ['Companies worked before', .028, 'new'],
+         ['Marital status', .024, ''], ['Business travel', .024, 'H5'], ['Job satisfaction', .021, 'H4'] ],
+  cut: { '58': { flag: 65, caught: 30, prec: 46 }, '50': { flag: 84, caught: 33, prec: 39 } },
+  leavers: 47
+};
+
+/* ---------- Builders ---------- */
+const PERSON = `<svg viewBox="0 0 74 110" aria-hidden="true"><circle cx="37" cy="22" r="18" fill="currentColor"/><path d="M6 106 C6 66 18 50 37 50 C56 50 68 66 68 106 Z" fill="currentColor"/></svg>`;
+function people(id) { document.getElementById(id).innerHTML = Array.from({ length: 6 }, (_, k) => `<div class="person" data-k="${k}">${PERSON}</div>`).join(''); }
+people('peopleTitle'); people('peopleClose');
+
+function vchart(id, cfg) {
+  const el = document.getElementById(id), H = parseFloat(getComputedStyle(el).getPropertyValue('--H')) || 380;
+  const px = v => Math.round(v / cfg.max * H) + 'px';
+  el.innerHTML = `<div class="plot">${cfg.groups.map(g => `
+    <div class="grp" data-step="${g.step}" data-anim="fade">
+      <div class="cols">${g.bars.map(([n, v]) => `
+        <div class="col"><div class="wrap"><div class="bar ${v > BASE ? 'hi' : ''}" style="--h:${px(v)};--b:${px(BASE)}"><b>${v.toFixed(1)}%</b></div></div>
+        <div class="nm">${n}</div></div>`).join('')}</div>
+      <div class="gl">${g.label}</div></div>`).join('')}
+    <div class="baseline" style="top:${H - BASE / cfg.max * H}px"><span>Average 16.1%</span></div></div>`;
+}
+function hbars(id, rows, { max, min = 0, fmt, vline } = {}) {
+  const w = v => ((v - min) / (max - min) * 100).toFixed(1) + '%';
+  document.getElementById(id).outerHTML = `<div class="hb" id="${id}">${rows.map(([n, v, cls, tag], k) => `
+    <div class="row ${cls || ''}" style="--dl:${(k * .08).toFixed(2)}s"><span class="nm">${n}${tag ? `<span class="tag">${tag}</span>` : ''}</span>
+      <span class="tr"><span class="fill" style="--w:${w(v)}"></span>${vline != null ? `<span class="vline" style="left:${w(vline)}"></span>` : ''}</span>
+      <span class="v">${fmt(v)}</span></div>`).join('')}</div>`;
+}
+
+/* Leaking bucket: one SVG, used on slides 2 and 9 */
+const HOLES = [ { y: 190, c: 'var(--early)' }, { y: 280, c: 'var(--work)' }, { y: 370, c: 'var(--sat)' } ];
+function bucket(id, coloured) {
+  const wallX = y => 360 - 38 * (y - 90) / 350;
+  const holes = HOLES.map((h, k) => {
+    const x = wallX(h.y), ex = x + 58, ey = h.y + 58, fy = 500 - ey;
+    const hc = coloured ? h.c : 'rgba(14,21,51,.7)';
+    return `<g class="h" data-k="${k + 1}" style="--hc:${hc}">
+      <path class="jet" d="M${x} ${h.y} C${x + 30} ${h.y - 4}, ${x + 52} ${h.y + 20}, ${ex} ${ey}"/>
+      ${[0, .4, .8].map(d => `<circle class="drop" cx="${ex}" cy="${ey + 6}" r="7" style="--fy:${fy}px;animation-delay:${d + k * .13}s"/>`).join('')}
+      <circle class="hole" cx="${x}" cy="${h.y}" r="12"/>
+      ${coloured ? `<circle class="numbg" cx="${x - 44}" cy="${h.y}" r="18"/><text class="num" x="${x - 44}" y="${h.y + 8}" text-anchor="middle">${k + 1}</text>
+        <g class="plug"><rect x="${x - 19}" y="${h.y - 19}" width="38" height="38" rx="9"/><text x="${x}" y="${h.y + 8}" text-anchor="middle">✓</text></g>` : ''}
+    </g>`;
+  }).join('');
+  document.getElementById(id).innerHTML = `<svg viewBox="0 0 440 520" role="img" aria-label="A bucket of water leaking from three holes">
+    <defs><linearGradient id="water-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DBBE6" stop-opacity=".9"/><stop offset="1" stop-color="#5B7FB8" stop-opacity=".95"/></linearGradient>
+      <clipPath id="clip-${id}"><path d="M60 90 L360 90 L322 440 Q320 452 308 452 L112 452 Q100 452 98 440 Z"/></clipPath></defs>
+    <path class="body" d="M60 90 L360 90 L322 440 Q320 452 308 452 L112 452 Q100 452 98 440 Z"/>
+    <g clip-path="url(#clip-${id})"><rect class="water" fill="url(#water-${id})" x="0" y="140" width="440" height="400"/><ellipse class="surf" cx="215" cy="140" rx="160" ry="16"/></g>
+    <ellipse class="rim" cx="210" cy="90" rx="150" ry="22"/>
+    ${holes}</svg>`;
+}
+bucket('bucketProblem', false);
+bucket('bucketRecs', true);
+
+vchart('chartWork', DATA.workload);
+vchart('chartEarly', DATA.tenure);
+hbars('satBars', DATA.sat.map(([n, v, c]) => [n, v, c || 'hi']), { max: 35, fmt: v => v.toFixed(1) + '%', vline: BASE });
+hbars('modelBars', DATA.models.map(([n, v], k) => [n, v, k === 0 ? 'hi' : '']), { min: .5, max: .9, fmt: v => v.toFixed(2) });
+hbars('impBars', DATA.imp.map(([n, v, t]) => [n, v, t === 'H1' ? 'hi' : t === 'new' ? 'new' : '', t]), { max: .11, fmt: v => v.toFixed(3) });
+/* The hbars containers inherit .in from their panel: mirror it so bars grow when the panel enters */
+['satBars', 'modelBars', 'impBars'].forEach(id => {
+  const hb = document.getElementById(id), panel = hb.closest('[data-step]');
+  new MutationObserver(() => hb.classList.toggle('in', panel.classList.contains('in'))).observe(panel, { attributes: true, attributeFilter: ['class'] });
+});
+
+/* ---------- Shared helpers ---------- */
+function wireToggle(tg, onChange) {
+  const pill = tg.querySelector('.pill'), btns = [...tg.querySelectorAll('button')];
+  const set = (b, silent) => { btns.forEach(x => x.classList.toggle('on', x === b));
+    pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; if (!silent) onChange?.(b.dataset.v); };
+  btns.forEach(b => b.addEventListener('click', () => set(b)));
+  return { set, btns };
+}
+
+/* ---------- 1 + 10. One in six turns coral; at the close it turns back ---------- */
+(() => {
+  const LEFT = 3;                                                     // the fourth figure
+  const fig = id => document.querySelector(`#${id} .person[data-k="${LEFT}"]`);
+  Deck.on('title', {
+    enter: () => fig('peopleTitle').classList.remove('left'),
+    step: (n, dir) => { if (n === 0 && dir > 0) Deck.later(() => fig('peopleTitle').classList.add('left'), 1100); else fig('peopleTitle').classList.add('left'); }
+  });
+  Deck.on('close', {
+    enter: () => fig('peopleClose').classList.add('left'),
+    step: (n, dir) => { if (n === 0 && dir > 0) Deck.later(() => fig('peopleClose').classList.remove('left'), 1400); else fig('peopleClose').classList.remove('left'); }
+  });
+})();
+
+/* ---------- 3. Quality checks tick one by one ---------- */
+(() => {
+  const items = [...document.querySelectorAll('#dataChecks li')];
+  let run = 0;
+  const reset = () => { run++; items.forEach(li => li.classList.remove('done')); };
+  Deck.on('data', {
+    enter: reset,
+    step: async (n, dir) => {
+      if (n === 0) return reset();
+      const id = ++run;
+      if (dir < 0) return items.forEach(li => li.classList.add('done'));
+      await Deck.wait(450);
+      for (const li of items) { if (id !== run) return; li.classList.add('done'); await Deck.wait(380); }
+    },
+    leave: reset
+  });
+})();
+
+/* ---------- 6. Scorecard fills in ---------- */
+(() => {
+  const rows = [...document.querySelectorAll('#scList li')];
+  let run = 0;
+  const reset = () => { run++; rows.forEach(r => r.classList.remove('on')); };
+  Deck.on('scorecard', {
+    enter: reset,
+    step: async (n, dir) => {
+      if (n === 0) return reset();
+      const id = ++run;
+      if (dir < 0) return rows.forEach(r => r.classList.add('on'));
+      await Deck.wait(500);
+      for (const r of rows) { if (id !== run) return; r.classList.add('on'); await Deck.wait(160); }
+    },
+    leave: reset
+  });
+})();
+
+/* ---------- 7. Cut-off toggle: 0.58 (chosen) vs 0.50 (default) ---------- */
+(() => {
+  const dots = document.getElementById('leaverDots');
+  dots.innerHTML = Array.from({ length: DATA.leavers }, () => '<i></i>').join('');
+  const ds = [...dots.children];
+  const show = v => {
+    const c = DATA.cut[v];
+    document.getElementById('nFlag').textContent = c.flag;
+    document.getElementById('nCaught').innerHTML = `${c.caught}<small style="font-size:28px"> / ${DATA.leavers}</small>`;
+    document.getElementById('nPrec').textContent = c.prec + '%';
+    ds.forEach((d, k) => d.classList.toggle('c', k < c.caught));
+  };
+  const tg = wireToggle(document.getElementById('cutTg'), show);
+  show('58');
+  Deck.on('models', {
+    enter: () => { tg.set(tg.btns[0], true); show('58'); },
+    step: n => { if (n < 2) { tg.set(tg.btns[0], true); show('58'); } else Deck.later(() => tg.set(tg.btns[0], true), 50); }
+  });
+})();
+
+/* ---------- 9. Plug a hole per step ---------- */
+(() => {
+  const holes = [...document.querySelectorAll('#bucketRecs .h')];
+  const cap = document.getElementById('recsCap');
+  const set = n => {
+    holes.forEach(h => h.classList.toggle('plugged', +h.dataset.k <= Math.min(n, 3)));
+    cap.innerHTML = n >= 3 ? '<b>All three plugged.</b> The bucket holds.' : 'Three holes, three actions';
+  };
+  Deck.on('recs', { enter: () => set(0), step: n => set(n), leave: () => set(0) });
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,15 @@ Changes made to the team notebook after it was copied from the team leader's Col
 (`EMPLOYEE ATTRITION PREDICTION .ipynb`, last edited 2026-11-24) into this repository.
 Newest first.
 
+## 2026-12-09: Final clean-up for submission
+
+- Removed `To_Delete/` (the superseded simple notebook and 20 old charts; still in git
+  history) and `figures/.gitkeep`.
+- README: team table completed with every member and their contribution; slides link
+  added; unused placeholders removed.
+- Added `slides/`: the presentation as interactive HTML (`index.html`, served by GitHub
+  Pages) and as a PDF.
+
 ## 2026-12-02: Modelling outputs saved, README and requirements updated
 
 - **Notebook outputs:** sections 5–8 had been saved without outputs, so their tables and
