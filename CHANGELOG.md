@@ -11,7 +11,7 @@ Newest first.
 - README: team table completed with every member and their contribution; slides link
   added; unused placeholders removed.
 - Added `slides/`: the presentation as interactive HTML (`index.html`, served by GitHub
-  Pages) and as a PDF.
+  Pages).
 
 ## 2026-12-02: Modelling outputs saved, README and requirements updated
 
