@@ -3,7 +3,7 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Trumpibeabuchi/techcrush-c9-group5-attrition/blob/main/notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb)
 
 **Notebook:** [`notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb`](notebooks/EMPLOYEE_ATTRITION_PREDICTION.ipynb) (view on GitHub)
-**Slides:** [interactive presentation](https://trumpibeabuchi.github.io/techcrush-c9-group5-attrition/slides/) (press → to advance)
+**Slides:** [interactive presentation](https://trumpibeabuchi.github.io/techcrush-c9-group5-attrition/slides/) (press → to advance) · [PowerPoint](slides/Group5_C9_Employee_Attrition_slides.pptx)
 
 Capstone project for the Techcrush Data Science Bootcamp, Cohort 9 — Case 2: Employee Attrition (classification).
 
@@ -45,7 +45,7 @@ Which employees are likely to leave, and what is linked to leaving?
 data/        raw dataset (CSV)
 notebooks/   EMPLOYEE_ATTRITION_PREDICTION.ipynb   the analysis and the models
 figures/     charts exported by the notebook, used in the report and slides
-slides/      the presentation: index.html (interactive, open in a browser)
+slides/      the presentation: index.html (interactive, open in a browser) and a PowerPoint copy
 requirements.txt
 CHANGELOG.md history of changes to the notebook
 ```
@@ -104,6 +104,6 @@ For HR managers:
 - **Small test set.** Only 47 leavers in the test set, so test scores are noisy; differences of a few hundredths between models should not be over-read.
 
 ## 11. Links and sources
-- Slides: [interactive presentation](https://trumpibeabuchi.github.io/techcrush-c9-group5-attrition/slides/) (press → to advance)
+- Slides: [interactive presentation](https://trumpibeabuchi.github.io/techcrush-c9-group5-attrition/slides/) (press → to advance) · [PowerPoint](slides/Group5_C9_Employee_Attrition_slides.pptx), with speaker notes
 - Dataset: [IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) (Kaggle)
 - Libraries: [pandas](https://pandas.pydata.org/docs/), [SciPy](https://docs.scipy.org/doc/scipy/), [scikit-learn](https://scikit-learn.org/stable/) (pipelines, cross-validation, permutation importance), [imbalanced-learn](https://imbalanced-learn.org/stable/) (SMOTE)
