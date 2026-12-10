@@ -31,7 +31,7 @@ Which employees are likely to leave, and what is linked to leaving?
 ## 4. Team
 | Name | GitHub | Contribution |
 |---|---|---|
-| **Amarachukwu Nwada** (team lead) | [OJUKWUAMALASOURCE](https://github.com/OJUKWUAMALASOURCE) | **Data cleaning and modelling** (notebook sections 5–9) |
+| **Ojukwu Amala Precious** (team lead) | [OJUKWUAMALASOURCE](https://github.com/OJUKWUAMALASOURCE) | **Data cleaning and modelling** (notebook sections 5–9) |
 | **Trump Ibeabuchi** | [Trumpibeabuchi](https://github.com/Trumpibeabuchi) | **Exploratory data analysis** (sections 3–4), **slides** |
 | **Oyeniyi Oyinloye Mary** | [Oyeniyi-Oyinloye15](https://github.com/Oyeniyi-Oyinloye15) | **Report** |
 | Yashim Jehu Gwani | [G-m25](https://github.com/G-m25) | Team member |
